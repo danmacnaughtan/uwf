@@ -1,0 +1,31 @@
+== uwf - underworld font ==                                      .d88b.
+                                                                 88  88
+Use the internal binary fonts of Ultima Underworld.              `8bd8'
+                                                                  `88'
+uwf.h                                                         g8888UW8888g
+    Standalone header file which can be used to load and           88
+    render the original internal binary font files                 88
+                                                                   88
+uwf-make.c                                                        d88b
+    Tool for generating bitmap fonts usable with raylib          d8888b
+
+The font rendering is implemented using OpenGL v1 API so should be portable to
+most systems. The font making tool uses GLUT for rendering the font in a OpenGL
+context framebuffer.
+
+Requires GLUT (https://github.com/freeglut/freeglut)
+
+-- uwf-make.c --
+
+BUILD
+    gcc -o uwf-make uwf-make.c -lm -lGL -lglut
+
+RUN
+    ./uwf-make [-s SIZE] [-y YOFF] [PATH]
+
+The generated image is written to the cwd and is in PPM format. PPM is used
+because its so simple to write the format by hand, but it doesn't support alpha
+channel AFAIK. Once the PPM file is generated do some post processing using
+ImageMagick:
+
+    magick FONT*.ppm -type TrueColorAlpha -transparent "#ff0000" FONT*.png
