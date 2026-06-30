@@ -29,16 +29,15 @@ struct {
         "\t-y\ty offset\n",                             \
         argv[0])
 
-char *parse_fname(const char *path) {
+char *parse_fname(char *path) {
     char *s, *token, *last, *saveptr;
     s = last = saveptr = NULL;
-    for (s = strdup(path);; s = NULL) {
+    for (s = path;; s = NULL) {
         token = strtok_r(s, "/", &saveptr);
         if (token == NULL) break;
         last = token;
     }
     token = strtok_r(last, ".", &saveptr);
-    free(s);
     return token;
 }
 
